@@ -1,0 +1,27 @@
+{
+    "id": "5B815438",
+    "path": "~/projects/bikehub/scripts/scrape_pages_01.R",
+    "project_path": "scripts/scrape_pages_01.R",
+    "type": "r_source",
+    "hash": "786922908",
+    "contents": "",
+    "dirty": false,
+    "created": 1769073384256.0,
+    "source_on_save": false,
+    "relative_order": 3,
+    "properties": {
+        "tempName": "Untitled2",
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "5,0",
+        "scrollLine": "0"
+    },
+    "folds": "19|42|42|2|\n",
+    "lastKnownWriteTime": 1769091324,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1769091324111,
+    "read_only": false,
+    "read_only_alternatives": []
+}

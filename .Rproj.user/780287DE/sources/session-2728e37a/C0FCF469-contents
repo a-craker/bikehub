@@ -1,0 +1,8 @@
+url <- "https://bikehub.co.za/classifieds/c/bikes?page=1"
+html <- read_html(url)
+
+pagination <- html %>% 
+  html_element("p.text-sm.mr-3.text-center.md\\:text-left") %>% 
+  html_text() 
+
+total_pages <- as.numeric(gsub(".*of ", "", pagination))
