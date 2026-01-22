@@ -1,8 +1,12 @@
 library(rvest)
 library(purrr)
+library(furrr)
 library(jsonlite)
 library(snakecase)
 library(tidyverse)
+
+
+# [01] SCRAPE PAGES FUNCTION  ---------------------------------------------
 
 
 scrape_page <- function(page_num) {
@@ -46,7 +50,7 @@ scrape_page <- function(page_num) {
 }
 
 
-# -------------------------------------------------------------------------
+# [02] DATA FROM PAGES -------------------------------------------------------------------------
 
 
 url <- "https://bikehub.co.za/classifieds/c/bikes?page=1"
@@ -94,3 +98,39 @@ bike_list <- bind_rows(all_bikes) %>%
 #   }
 #   
 # }
+
+
+# [03] SCRAPE BIKE LISTING -------------------------------------------------------------------------
+
+bike_ids <- bike_list$id
+
+get_specs <- function(bike_id) {
+  message("scraping bike with id: ", bike_id)
+  
+  fields_url <- paste0(
+    "https://api.bikehub.co.za/marketplace/items/", 
+    bike_id, 
+    "/fields"
+    )
+  
+  fields_data <- fromJSON(fields_url)$data
+  
+  if (!is.null(fields_data) || !is.data.frame(fields_data)) {
+    return(tibble(id = bike_id))
+  }
+  
+  fields_data %>% 
+    select(title, value) %>% 
+    pivot_wider(names_from = title, values_from = value) %>% 
+    mutate(id = bike_id) %>% 
+    rename_with(to_snake_case)
+}
+
+plan(multisession, workers = 2)
+
+bike_specs <- future_map_dfr(bike_ids, get_specs)
+
+
+# [04] FINAL DATAFRAME BIKE LISTINGS --------------------------------------
+
+

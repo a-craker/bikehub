@@ -1,0 +1,6 @@
+library(rvest)
+library(purrr)
+library(jsonlite)
+library(snakecase)
+library(tidyverse)
+
