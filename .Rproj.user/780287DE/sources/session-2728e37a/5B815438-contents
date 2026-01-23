@@ -105,24 +105,31 @@ bike_list <- bind_rows(all_bikes) %>%
 bike_ids <- bike_list$id
 
 get_specs <- function(bike_id) {
-  message("scraping bike with id: ", bike_id)
+  message("Scraping bike_id: ", bike_id)
   
   fields_url <- paste0(
-    "https://api.bikehub.co.za/marketplace/items/", 
-    bike_id, 
+    "https://api.bikehub.co.za/marketplace/items/",
+    bike_id,
     "/fields"
-    )
+  )
   
-  fields_data <- fromJSON(fields_url)$data
+  fields_data <- tryCatch(
+    {
+      fromJSON(fields_url)$data
+    },
+    error = function(e) {
+      return(NULL)
+    }
+  )
   
-  if (!is.null(fields_data) || !is.data.frame(fields_data)) {
+  if (is.null(fields_data) || !is.data.frame(fields_data)) {
     return(tibble(id = bike_id))
   }
   
-  fields_data %>% 
-    select(title, value) %>% 
-    pivot_wider(names_from = title, values_from = value) %>% 
-    mutate(id = bike_id) %>% 
+  fields_data %>%
+    select(title, value) %>%
+    pivot_wider(names_from = title, values_from = value) %>%
+    mutate(id = bike_id) %>%
     rename_with(to_snake_case)
 }
 

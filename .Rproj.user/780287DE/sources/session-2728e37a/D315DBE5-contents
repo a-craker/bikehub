@@ -1,0 +1,16 @@
+library(sf)
+library(tmap)
+
+rural_settlements <- st_read("/home/aidan/projects/RSA/data/MININFRA/urbanization/rural_settlements/rural_settlements.geojson") %>% 
+  st_make_valid()
+
+urban_settlements <- st_read("/home/aidan/projects/RSA/data/MININFRA/urbanization/urban_centers/urban_centers.geojson") %>% 
+  st_make_valid()
+
+tmap_mode("view")
+
+tm_shape(rural_settlements) +
+  tm_polygons()
+
+tm_shape(urban_settlements) +
+  tm_polygons()z``
